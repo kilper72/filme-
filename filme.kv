@@ -1,0 +1,91 @@
+<GerenciadorTelas>:
+    TelaBoasVindas:
+        name: "tela_boasvindas"
+    TelaFilme:
+        name: "tela_filme"
+
+<TelaBoasVindas>:
+    BoxLayout:
+        orientation: "vertical"
+        spacing: 20
+        padding: 30
+        canvas.before:
+            Color:
+                rgba: 0.5, 0.8, 0.8, 5
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            text: "Bem-vindo ao Sugeridor de Filmes "
+            font_size: "28sp"
+            size_hint_y: None
+            height: 60
+            color: 1, 1, 0, 1
+            bold: True
+            halign: "center"
+
+        TextInput:
+            id: nome_input
+            hint_text: "Digite seu nome..."
+            multiline: False
+            font_size: 20
+            size_hint_y: None
+            height: 60
+
+        Button:
+            text: "Continuar"
+            font_size: 22
+            background_color: 0.2, 0.6, 1, 1
+            color: 1, 1, 1, 1
+            size_hint_y: None
+            height: 60
+            on_release: root.ir_para_tela_filme()
+
+<TelaFilme>:
+    BoxLayout:
+        orientation: "vertical"
+        spacing: 20
+        padding: 30
+        canvas.before:
+            Color:
+                rgba: 0.4, 0.8, 0.8, 5
+            Rectangle:
+                pos: self.pos
+                size: self.size 
+
+        Label:
+            id: label_boasvindas
+            text: ""
+            font_size: "24sp"
+            size_hint_y: None
+            height: 60
+            color: 0, 1, 0, 1
+            bold: True
+            halign: "center"
+
+        Spinner:
+            id: spinner_genero
+            text: "Escolha um gênero"
+            values: ["Ação", "Comédia", "Animação"]
+            size_hint_y: None
+            height: 50
+            font_size: 18
+
+        Button:
+            text: "Sugerir Filme"
+            font_size: 22
+            background_color: 1, 0.5, 0, 1
+            color: 1, 1, 1, 1
+            size_hint_y: None
+            height: 60
+            on_release: root.sugerir_filme()
+
+        Label:
+            id: resultado
+            text: ""
+            font_size: "20sp"
+            halign: "center"
+            valign: "middle"
+            size_hint_y: None
+            height: 120
